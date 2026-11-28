@@ -51,6 +51,7 @@ yq = "latest"
 zola = "latest"
 zellij = "latest"
 zoxide = "latest"
+rust = "latest"
 
 [hooks]
 # Regenerate zsh completion caches after tools are installed or updated.
