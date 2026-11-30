@@ -20,6 +20,12 @@ just install
 mise install
 ```
 
+Apply macOS system preferences (some take effect after logging out):
+
+```sh
+just macos-defaults
+```
+
 ## Software installed manually
 
 ### Claude Code

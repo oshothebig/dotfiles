@@ -9,6 +9,10 @@ format:
 
 install: install-dotfiles
 
+# Apply macOS system preferences declared in macos/defaults.sh.
+macos-defaults:
+    ./macos/defaults.sh
+
 # Deploy the [dotfiles] entries declared in mise.toml.
 install-dotfiles:
     mise dotfiles apply --yes
