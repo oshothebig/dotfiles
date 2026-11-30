@@ -10,6 +10,22 @@
 
 [fetch]
     prune = true
+	writeCommitGraph = true
+
+[push]
+	autoSetupRemote = true
+
+[rebase]
+	autoStash = true
+
+[rerere]
+	enabled = true
+
+[branch]
+	sort = -committerdate
+
+[help]
+	autocorrect = prompt
 
 [include]
 	path = ~/.config/git/config.local
