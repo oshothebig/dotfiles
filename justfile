@@ -7,6 +7,9 @@ format:
     just --fmt
     yamlfmt .
 
+lint:
+    git ls-files -z '*.sh' | xargs -0 shellcheck
+
 install: install-dotfiles
 
 # Deploy the [dotfiles] entries declared in mise.toml.
