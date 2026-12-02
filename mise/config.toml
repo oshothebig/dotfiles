@@ -52,6 +52,7 @@ zola = "latest"
 zellij = "latest"
 zoxide = "latest"
 rust = "latest"
+"github:mizzy/peitho" = "latest"
 
 [hooks]
 # Regenerate zsh completion caches after tools are installed or updated.
