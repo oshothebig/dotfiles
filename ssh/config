@@ -3,19 +3,24 @@ Include ~/.colima/ssh_config
 Include ~/.ssh/config.local
 
 Host *
-  IgnoreUnknown UseKeychain,AddKeysToAgent
-  ForwardAgent yes
-  UseKeychain yes
-  AddKeysToAgent yes
+  IgnoreUnknown UseKeychain
   ServerAliveInterval 60
   ServerAliveCountMax 3
   # Workaround for Ghostty
   SetEnv TERM=xterm-256color
+  # FIDO2 keys on YubiKey. Missing key files are skipped.
+  IdentityFile ~/.ssh/id_ed25519_sk
+  IdentityFile ~/.ssh/id_ed25519_sk_backup
+  # Legacy key, kept until every server accepts the keys above.
+  IdentityFile ~/.ssh/id_ed25519
+  UseKeychain yes
+  IdentitiesOnly yes
+  ForwardAgent no
+  # Reuse connections to avoid extra touches.
+  ControlMaster auto
+  ControlPath ~/.ssh/cm-%C
+  ControlPersist 10m
 
 Host github.com
   HostName github.com
   User git
-  AddKeysToAgent yes
-  UseKeychain yes
-  IdentityFile ~/.ssh/id_ed25519
-  IdentitiesOnly yes
