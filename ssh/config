@@ -10,7 +10,7 @@ Host *
   SetEnv TERM=xterm-256color
   # FIDO2 keys on YubiKey. Missing key files are skipped.
   IdentityFile ~/.ssh/id_ed25519_sk
-  IdentityFile ~/.ssh/id_ed25519_sk_backup
+  IdentityFile ~/.ssh/id_ed25519_sk_secondary
   # Legacy key, kept until every server accepts the keys above.
   IdentityFile ~/.ssh/id_ed25519
   UseKeychain yes
