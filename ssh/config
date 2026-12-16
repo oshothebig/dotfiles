@@ -2,16 +2,21 @@ Include ~/.colima/ssh_config
 
 Include ~/.ssh/config.local
 
+# FIDO2 keys on YubiKey. Only the plugged-in one is used, so other keys
+# don't ask for a PIN first. See ssh/yubikey-present.sh.
+Match exec "~/.ssh/yubikey-present id_ed25519_sk"
+  IdentityFile ~/.ssh/id_ed25519_sk
+Match exec "~/.ssh/yubikey-present id_ed25519_sk_secondary"
+  IdentityFile ~/.ssh/id_ed25519_sk_secondary
+Match exec "~/.ssh/yubikey-present id_ed25519_sk_bio"
+  IdentityFile ~/.ssh/id_ed25519_sk_bio
+
 Host *
   IgnoreUnknown UseKeychain
   ServerAliveInterval 60
   ServerAliveCountMax 3
   # Workaround for Ghostty
   SetEnv TERM=xterm-256color
-  # FIDO2 keys on YubiKey. Missing key files are skipped.
-  IdentityFile ~/.ssh/id_ed25519_sk
-  IdentityFile ~/.ssh/id_ed25519_sk_secondary
-  IdentityFile ~/.ssh/id_ed25519_sk_bio
   # Legacy key, kept until every server accepts the keys above.
   IdentityFile ~/.ssh/id_ed25519
   UseKeychain yes
