@@ -2,5 +2,18 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:recommended"
+  ],
+  "packageRules": [
+    {
+      "description": "kubectl and python in the user mise config are pinned on purpose for compatibility, so only open PRs for them when approved on the Dependency Dashboard",
+      "matchFileNames": [
+        "mise/config.toml"
+      ],
+      "matchDepNames": [
+        "kubectl",
+        "python"
+      ],
+      "dependencyDashboardApproval": true
+    }
   ]
 }
