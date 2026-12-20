@@ -3,6 +3,11 @@
   "extends": [
     "config:recommended"
   ],
+  "timezone": "Asia/Tokyo",
+  "schedule": [
+    "before 9am on saturday"
+  ],
+  "prHourlyLimit": 0,
   "packageRules": [
     {
       "description": "kubectl and python in the user mise config are pinned on purpose for compatibility, so only open PRs for them when approved on the Dependency Dashboard",
