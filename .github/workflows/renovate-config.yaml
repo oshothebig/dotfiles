@@ -26,4 +26,4 @@ jobs:
     # The hosted Mend Renovate app always runs the latest Renovate, so validate with the latest version too.
     # Renovate 45 requires Node.js 24 or later.
     - name: Validate renovate.json
-      run: mise exec node@24 -- npx --yes --package renovate@latest -- renovate-config-validator --strict
+      run: mise exec node@24 -- npx --yes --package renovate@latest -- renovate-config-validator --strict --no-global renovate.json
