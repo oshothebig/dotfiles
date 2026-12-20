@@ -5,7 +5,7 @@
   ],
   "packageRules": [
     {
-      "description": "kubectl and python in the user mise config are pinned on purpose for compatibility, so don't propose updates for them",
+      "description": "kubectl and python in the user mise config are pinned on purpose for compatibility, so only open PRs for them when approved on the Dependency Dashboard",
       "matchFileNames": [
         "mise/config.toml"
       ],
@@ -13,7 +13,7 @@
         "kubectl",
         "python"
       ],
-      "enabled": false
+      "dependencyDashboardApproval": true
     }
   ]
 }
