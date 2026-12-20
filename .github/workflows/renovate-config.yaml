@@ -1,0 +1,29 @@
+name: Renovate config check
+
+on:
+  push:
+    branches:
+    - main
+    paths:
+    - renovate.json
+    - .github/workflows/renovate-config.yaml
+  pull_request:
+    paths:
+    - renovate.json
+    - .github/workflows/renovate-config.yaml
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v7.0.1
+
+    - name: Install mise
+      uses: jdx/mise-action@v5.6.2
+      with:
+        install: false
+
+    # The hosted Mend Renovate app always runs the latest Renovate, so validate with the latest version too.
+    # Renovate 45 requires Node.js 24 or later.
+    - name: Validate renovate.json
+      run: mise exec node@24 -- npx --yes --package renovate@latest -- renovate-config-validator --strict

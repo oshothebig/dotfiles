@@ -9,6 +9,9 @@ workflows:
     '.github/workflows/lint.yaml':
         - 'actions/checkout@v7.0.1'
         - 'jdx/mise-action@v5.6.2'
+    '.github/workflows/renovate-config.yaml':
+        - 'actions/checkout@v7.0.1'
+        - 'jdx/mise-action@v5.6.2'
 dependencies:
     'actions/checkout@v7.0.1':
         ref: 'v7.0.1'
